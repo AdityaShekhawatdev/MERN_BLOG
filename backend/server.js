@@ -3,6 +3,7 @@ const cors = require('cors')
 const dotenv = require('dotenv')
 dotenv.config()
 const path = require("path")
+const cors = require("cors")
 
 const connectDB = require('./db/connection')
 const authRouter = require("./routes/auth.route")
@@ -13,6 +14,10 @@ const app = express()
 app.use(cors())
 app.use(express.json())
 connectDB()
+app.use(cors({
+    origin:"http://localhost:5173",
+    credentials:true
+}))
 
 app.use("/api/v1",authRouter)
 app.use("/api/v1",blogRouter)
